@@ -1,5 +1,7 @@
 <div align="center">
 
+![icon](icon.png)
+
 # PHPStan Exception Codes
 
 </div>
