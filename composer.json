@@ -54,10 +54,12 @@
 		"fix:editorconfig": "@lint:editorconfig --fix",
 		"lint": [
 			"@lint:composer",
-			"@lint:editorconfig"
+			"@lint:editorconfig",
+			"@lint:phpstan"
 		],
 		"lint:composer": "@fix:composer --dry-run",
 		"lint:editorconfig": "ec --git-only",
+		"lint:phpstan": "phpstan analyse --memory-limit=512M",
 		"test": "phpunit"
 	}
 }
