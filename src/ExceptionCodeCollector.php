@@ -10,7 +10,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Collectors\Collector;
 
 /**
- * @implements Collector<Throw_, array{int, int}>
+ * @implements Collector<Throw_, array{int, string, int}>
  */
 final class ExceptionCodeCollector implements Collector
 {
@@ -26,6 +26,13 @@ final class ExceptionCodeCollector implements Collector
         $code = $this->reader->read($node, $scope);
 
         // 0 means no code, which ExceptionCodeRule reports, so it must not count as a duplicate
-        return $code === null || $code === 0 ? null : [$code, $node->getStartLine()];
+        if ($code === null || $code === 0) {
+            return null;
+        }
+
+        // Inside a trait, getFile() is the using class's file, but the throw is written in the trait file
+        $file = $scope->isInTrait() ? $scope->getTraitReflection()->getFileName() : null;
+
+        return [$code, $file ?? $scope->getFile(), $node->getStartLine()];
     }
 }

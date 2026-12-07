@@ -36,6 +36,32 @@ final class DuplicateExceptionCodeRuleTest extends RuleTestCase
         $this->analyse([__DIR__ . '/data/trait.php'], []);
     }
 
+    public function testThrowInTraitUsedInSeparateFilesIsNotADuplicate(): void
+    {
+        $this->analyse([
+            __DIR__ . '/data/split/ThrowingTrait.php',
+            __DIR__ . '/data/split/FirstUser.php',
+            __DIR__ . '/data/split/SecondUser.php',
+        ], []);
+    }
+
+    public function testDuplicateWithATraitIsReportedAtTheTraitFile(): void
+    {
+        $errors = $this->gatherAnalyserErrors([
+            __DIR__ . '/data/split/ThrowingTrait.php',
+            __DIR__ . '/data/split/FirstUser.php',
+            __DIR__ . '/data/split/SameCodeThrower.php',
+        ]);
+
+        $locations = array_map(
+            static fn ($error): string => basename($error->getFile()) . ':' . $error->getLine(),
+            $errors,
+        );
+        sort($locations);
+
+        self::assertSame(['SameCodeThrower.php:11', 'ThrowingTrait.php:11'], $locations);
+    }
+
     public function testSharedConstantsAreDuplicatesToo(): void
     {
         $this->analyse([__DIR__ . '/data/edge.php'], [
