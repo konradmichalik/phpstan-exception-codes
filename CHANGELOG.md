@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `exceptionCode.duplicate`: a throw in a trait used by classes in several files is no longer reported as a duplicate, and real duplicates are reported at the trait file
+
 ## 0.1.0
 
 Initial release.
