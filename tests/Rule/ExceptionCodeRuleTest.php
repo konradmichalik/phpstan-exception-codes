@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace KonradMichalik\PhpStanExceptionCodes\Tests\Rule;
 
-use KonradMichalik\PhpStanExceptionCodes\ExceptionCodeReader;
 use KonradMichalik\PhpStanExceptionCodes\ExceptionCodeRule;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
@@ -44,6 +43,11 @@ final class ExceptionCodeRuleTest extends RuleTestCase
 
     protected function getRule(): Rule
     {
-        return new ExceptionCodeRule(new ExceptionCodeReader(), 1000000000, 2147483647);
+        return self::getContainer()->getByType(ExceptionCodeRule::class);
+    }
+
+    public static function getAdditionalConfigFiles(): array
+    {
+        return [__DIR__ . '/../../rules.neon'];
     }
 }

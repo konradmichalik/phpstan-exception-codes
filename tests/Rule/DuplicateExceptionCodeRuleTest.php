@@ -6,7 +6,6 @@ namespace KonradMichalik\PhpStanExceptionCodes\Tests\Rule;
 
 use KonradMichalik\PhpStanExceptionCodes\DuplicateExceptionCodeRule;
 use KonradMichalik\PhpStanExceptionCodes\ExceptionCodeCollector;
-use KonradMichalik\PhpStanExceptionCodes\ExceptionCodeReader;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
 
@@ -45,13 +44,18 @@ final class DuplicateExceptionCodeRuleTest extends RuleTestCase
         ]);
     }
 
+    public static function getAdditionalConfigFiles(): array
+    {
+        return [__DIR__ . '/../../rules.neon'];
+    }
+
     protected function getRule(): Rule
     {
-        return new DuplicateExceptionCodeRule();
+        return self::getContainer()->getByType(DuplicateExceptionCodeRule::class);
     }
 
     protected function getCollectors(): array
     {
-        return [new ExceptionCodeCollector(new ExceptionCodeReader())];
+        return [self::getContainer()->getByType(ExceptionCodeCollector::class)];
     }
 }
