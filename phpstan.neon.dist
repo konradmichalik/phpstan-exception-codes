@@ -1,10 +1,10 @@
 includes:
-	- rules.neon
+    - rules.neon
 
 parameters:
-	level: max
-	paths:
-		- src
-		- tests
-	excludePaths:
-		- tests/Rule/data
+    level: max
+    paths:
+        - src
+        - tests
+    excludePaths:
+        - tests/Rule/data
