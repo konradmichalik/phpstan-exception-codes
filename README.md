@@ -11,6 +11,12 @@ This package provides [PHPStan](https://phpstan.org/) rules for exception codes,
 > [!IMPORTANT]
 > This package is intended for use in my personal projects only. It is not designed for general use.
 
+## ✨ Features
+
+- Reports a `throw` without an exception code, or with `0`
+- Reports codes outside a fixed range, by default the TYPO3 timestamp range
+- Reports the same code thrown in more than one place, across all analysed files
+
 ## 🔥 Installation
 
 [![Packagist](https://img.shields.io/packagist/v/konradmichalik/phpstan-exception-codes?label=version&logo=packagist)](https://packagist.org/packages/konradmichalik/phpstan-exception-codes)
@@ -22,7 +28,7 @@ composer require konradmichalik/phpstan-exception-codes --dev
 
 ## 🚀 Quick start
 
-With [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer) the rules are active right after the installation. Run PHPStan as usual:
+With [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer) the rules are active right after the installation; without it, include `rules.neon` as in [Manual setup](#manual-setup). Run PHPStan as usual:
 
 ```bash
 vendor/bin/phpstan analyse
@@ -43,9 +49,9 @@ A `throw` without a code and one with a code outside the range are reported like
 
 ## ⚡ Usage
 
-If you have the [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer) package installed, there's nothing more to do. The [rules](rules.neon) are automatically included.
-
 ### Manual setup
+
+Without `phpstan/extension-installer`, include the [rules](rules.neon) yourself:
 
 ```yaml
 # phpstan.neon
