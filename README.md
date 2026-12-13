@@ -20,12 +20,32 @@ This package provides [PHPStan](https://phpstan.org/) rules for exception codes,
 composer require konradmichalik/phpstan-exception-codes --dev
 ```
 
+## 🚀 Quick start
+
+With [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer) the rules are active right after the installation. Run PHPStan as usual:
+
+```bash
+vendor/bin/phpstan analyse
+```
+
+A `throw` without a code and one with a code outside the range are reported like this:
+
+```text
+ ------ ------------------------------------------------------------------
+  Line   ImportService.php
+ ------ ------------------------------------------------------------------
+  10     Exception is thrown without a code.
+         🪪  exceptionCode.missing
+  13     Exception code 42 is outside the range 1000000000 to 2147483647.
+         🪪  exceptionCode.outOfRange
+ ------ ------------------------------------------------------------------
+```
+
 ## ⚡ Usage
 
-If you have the [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer)
-package installed, there's nothing more to do. The [rules](rules.neon) are automatically included.
+If you have the [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer) package installed, there's nothing more to do. The [rules](rules.neon) are automatically included.
 
-### Manual Setup
+### Manual setup
 
 ```yaml
 # phpstan.neon
@@ -34,7 +54,7 @@ includes:
   - %rootDir%/../../konradmichalik/phpstan-exception-codes/rules.neon
 ```
 
-## 🧰 Included Rules
+### Included rules
 
 | Identifier | Reported when |
 |------------|---------------|
@@ -46,7 +66,7 @@ Only `throw new X(...)` is checked, and only when the second constructor paramet
 
 Duplicates are collected across all analysed files, so they work with parallel analysis and the result cache. A code can be reported as out of range and as a duplicate at the same time. A constant or enum value shared by several throws counts as a duplicate as well, because the code no longer tells which place threw. Use an inline `@phpstan-ignore exceptionCode.duplicate (reason)` if sharing is intended.
 
-### Range
+#### Range
 
 The range is fixed, not derived from the current time, so a run gives the same result every day. The defaults match TYPO3 timestamp codes:
 
@@ -57,7 +77,7 @@ parameters:
     maximum: 2147483647
 ```
 
-## 🛠️ Typical Overrides
+### Typical overrides
 
 Existing codes that cannot be changed yet belong in the baseline. Ignore a single throw per identifier and path, and keep the reason next to it:
 
@@ -78,10 +98,10 @@ parameters:
     maximum: 9999999999
 ```
 
-## 🧑‍💻 Development
+## 🧑‍💻 Contributing
 
-`composer test` runs the PHPUnit rule tests in `tests/Rule`. The analysed fixtures live in `tests/Rule/data`.
+Please have a look at [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## ⭐ License
 
-This project is licensed under [GNU General Public License 3.0 (or later)](LICENSE).
+This project is licensed under [GNU General Public License 3.0 (or later)](LICENSE.md).

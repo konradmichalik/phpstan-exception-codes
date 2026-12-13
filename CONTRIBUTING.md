@@ -39,6 +39,8 @@ composer fix:editorconfig
 
 ## Run tests
 
+The PHPUnit rule tests live in `tests/Rule`, the analysed fixtures in `tests/Rule/data`.
+
 ```bash
 composer test
 ```
@@ -48,5 +50,7 @@ composer test
 After completing your work, **open a pull request** and provide a description of your changes. Ideally, your PR should reference an issue that explains the problem you are addressing.
 
 All mentioned code quality tools will run automatically on every pull request. For more details, see the relevant [workflows][1].
+
+When behaviour changes, update the affected documentation in the same pull request.
 
 [1]: .github/workflows

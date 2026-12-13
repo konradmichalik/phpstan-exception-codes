@@ -25,7 +25,7 @@ composer test                         # PHPUnit
 
 PHPUnit fails on warnings, notices, deprecations and risky tests.
 
-CI runs lint and the tests on the PHP versions in `.github/workflows/tests.yml`, with highest and lowest dependencies, plus a security workflow and OpenSSF Scorecard.
+CI runs lint and the tests on the PHP versions in `.github/workflows/tests.yml`, with highest and lowest dependencies, plus a security workflow and OpenSSF Scorecard. `docs-check.yml` runs the shared repo-docs check (check-docs and markdownlint) on every pull request.
 
 ## Code style and static analysis
 
