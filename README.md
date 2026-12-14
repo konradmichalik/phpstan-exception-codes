@@ -31,7 +31,7 @@ composer require konradmichalik/phpstan-exception-codes --dev
 With [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer) the rules are active right after the installation; without it, include `rules.neon` as in [Manual setup](#manual-setup). Run PHPStan as usual:
 
 ```bash
-vendor/bin/phpstan analyse
+vendor/bin/phpstan analyse src
 ```
 
 A `throw` without a code and one with a code outside the range are reported like this:
