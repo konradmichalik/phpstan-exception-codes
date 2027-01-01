@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- PHP 8.2 is no longer supported, PHP 8.3 or higher is required
+
 ## 0.1.1
 
 - `exceptionCode.duplicate`: a throw in a trait used by classes in several files is no longer reported as a duplicate, and real duplicates are reported at the trait file
